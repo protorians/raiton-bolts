@@ -1,4 +1,4 @@
-# Raiton Modules — racine documentaire uniquement.
+# Raiton Bolts — racine documentaire uniquement.
 # Chaque dossier raiton-* est un dépôt Git autonome, publié séparément sur npmjs.
 raiton-*/
 

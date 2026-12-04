@@ -1,23 +1,32 @@
-# Raiton Modules — specification programme
+# Raiton Bolts — specification programme
 
 **English** | [Français](./README.fr.md)
 
-**Target framework**: Raiton `6.20.0-beta.41`  
-**Scope**: 28 module folders, each with a SpecKit spec, a quality checklist and a programme index.  
+**Target framework**: Raiton `6.20.1-beta.42`  
+**Scope**: 28 Bolt and Kit folders, each with a SpecKit spec, a quality checklist and a programme index.  
 **Nature**: specifications only; no implementation code lives in this repository.
 
 ## Why this programme
 
-The analysis of the Raiton ecosystem identifies three strategic gaps: an AI and agent runtime, a cryptographic and compliance vault, and assemblable domain kits. This repository materialises the proposed modules that close those gaps, while keeping the existing Raiton building blocks (MCP, AI debug, schema-first contracts, events/queues, auth, crypto, ORM-agnostic, observability) as the shared foundation.
+The analysis of the Raiton ecosystem identifies three strategic gaps: an AI and agent runtime, a cryptographic and compliance vault, and assemblable domain kits. This repository materialises the proposed **Bolts** and **Kits** that close those gaps, while keeping the existing Raiton building blocks (MCP, AI debug, schema-first contracts, events/queues, auth, crypto, ORM-agnostic, observability) as the shared foundation.
 
 The flagship pair is **`@raiton/agents` + `@raiton/vault`**; **`@raiton/ai`** is the immediate prerequisite of the agent runtime.
+
+## Branding
+
+Raiton Bolts is the home of the Bolt ecosystem:
+
+- **Bolt** — a horizontal, reusable Raiton package (`@raiton/ai`, `@raiton/auth`, `@raiton/vault`, …).
+- **Kit** — a vertical assembly of Bolts for one domain (`@raiton/kit-commerce`, …).
+
+The code keeps `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` and the `raiton module` command for compatibility. In product documentation, these units are called **Bolts**. See the [branding and nomenclature](https://protorians.github.io/raiton.docs/en/docs/6.20/branding/) page.
 
 ## Map
 
 ### AI & Agents
 
 
-| Module                                            | Role          | Priority | Wave                           | Spec                                                            |
+| Bolt / Kit                                            | Role          | Priority | Wave                           | Spec                                                            |
 | ------------------------------------------------- | ------------- | -------- | ------------------------------ | --------------------------------------------------------------- |
 | [`@raiton/ai`](raiton-ai/README.md)               | AI gateway    | P0       | Wave 1 — Agent-native          | [spec](raiton-ai/specs/001-ai-foundation/spec.md)               |
 | [`@raiton/agents`](raiton-agents/README.md)       | Agent runtime | P0       | Wave 1 — Agent-native          | [spec](raiton-agents/specs/001-agents-foundation/spec.md)       |
@@ -27,7 +36,7 @@ The flagship pair is **`@raiton/agents` + `@raiton/vault`**; **`@raiton/ai`** is
 ### Trust, Crypto & Compliance
 
 
-| Module                                              | Role                  | Priority | Wave                       | Spec                                                              |
+| Bolt / Kit                                              | Role                  | Priority | Wave                       | Spec                                                              |
 | --------------------------------------------------- | --------------------- | -------- | -------------------------- | ----------------------------------------------------------------- |
 | [`@raiton/vault`](raiton-vault/README.md)           | Cryptographic vault   | P0       | Wave 2 — Trust             | [spec](raiton-vault/specs/001-vault-foundation/spec.md)           |
 | [`@raiton/trust`](raiton-trust/README.md)           | Digital trust         | P2       | Wave 2 — Trust (extension) | [spec](raiton-trust/specs/001-trust-foundation/spec.md)           |
@@ -37,7 +46,7 @@ The flagship pair is **`@raiton/agents` + `@raiton/vault`**; **`@raiton/ai`** is
 ### Application Services & DX
 
 
-| Module                                                  | Role                     | Priority | Wave                                 | Spec                                                                  |
+| Bolt / Kit                                                  | Role                     | Priority | Wave                                 | Spec                                                                  |
 | ------------------------------------------------------- | ------------------------ | -------- | ------------------------------------ | --------------------------------------------------------------------- |
 | [`@raiton/notify`](raiton-notify/README.md)             | Notifications            | P1       | Wave 3 — Adoption & production       | [spec](raiton-notify/specs/001-notify-foundation/spec.md)             |
 | [`@raiton/storage`](raiton-storage/README.md)           | Files & media            | P1       | Wave 3 — Adoption & production       | [spec](raiton-storage/specs/001-storage-foundation/spec.md)           |
@@ -57,7 +66,7 @@ The flagship pair is **`@raiton/agents` + `@raiton/vault`**; **`@raiton/ai`** is
 ### Domain Kits
 
 
-| Module                                                      | Role           | Priority   | Wave                                 | Spec                                                                      |
+| Bolt / Kit                                                      | Role           | Priority   | Wave                                 | Spec                                                                      |
 | ----------------------------------------------------------- | -------------- | ---------- | ------------------------------------ | ------------------------------------------------------------------------- |
 | [`@raiton/kit-commerce`](raiton-kit-commerce/README.md)     | Commerce kit   | P3 — pilot | Wave 4 — Verticalization (pilot kit) | [spec](raiton-kit-commerce/specs/001-kit-commerce-foundation/spec.md)     |
 | [`@raiton/kit-fintech`](raiton-kit-fintech/README.md)       | Fintech kit    | P3         | Wave 4 — Verticalization             | [spec](raiton-kit-fintech/specs/001-kit-fintech-foundation/spec.md)       |
@@ -73,7 +82,7 @@ The flagship pair is **`@raiton/agents` + `@raiton/vault`**; **`@raiton/ai`** is
 ## Delivery waves
 
 
-| Wave                            | Goal                                       | Modules                                                                                                                                                                                           |
+| Wave                            | Goal                                       | Bolts / Kits                                                                                                                                                                                           |
 | ------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1 — Agent-native                | Prove the differentiating positioning      | `@raiton/ai`, `@raiton/agents`                                                                                                                                                                    |
 | 2 — Trust                       | Unlock regulated markets                   | `@raiton/vault`, `@raiton/compliance`, then `@raiton/trust`                                                                                                                                       |
@@ -85,11 +94,11 @@ The flagship pair is **`@raiton/agents` + `@raiton/vault`**; **`@raiton/ai`** is
 
 ## Conventions
 
-- Every module follows the **"Raiton Module 2026"** standard: toggleable capabilities, adapter contract, schema-first contracts, REST/GraphQL/MCP, CQRS/events/queues/outbox, CLI, Studio resources, vault/compliance/AI hooks, EN/FR docs and tests.
+- Every Bolt and Kit follows the **"Raiton Bolt 2026"** standard: toggleable capabilities, adapter contract, schema-first contracts, REST/GraphQL/MCP, CQRS/events/queues/outbox, CLI, Studio resources, vault/compliance/AI hooks, EN/FR docs and tests.
 - Every spec is written with the SpecKit template from `raiton-auth`: independently testable and prioritised stories, functional requirements, entities, success criteria, assumptions and a quality checklist.
-- Modules never reimplement MCP, events, queues, contracts, auth or crypto primitives: they consume them.
-- Domain kits assemble the generic building blocks; they do not fork them.
-- No module starts without a validated spec, plan, public contracts and derived tasks.
+- Bolts never reimplement MCP, events, queues, contracts, auth or crypto primitives: they consume them.
+- Domain kits assemble the generic Bolts; they do not fork them.
+- No Bolt or Kit starts without a validated spec, plan, public contracts and derived tasks.
 - **Documentation languages**: public documentation is bilingual English + French, **English by default**. `README.md` and `docs/*.md` are English; `README.fr.md` and `docs/*.fr.md` are the French translations. Details in [`AGENTS.md`](./AGENTS.md#langues-de-la-documentation).
-- **Dependency isolation**: this repository is not a workspace. Each module declares its `@raiton/*` dependencies by SemVer version published on npmjs. `workspace:*`, `file:`, `link:`, `portal:`, relative paths, Git links and `npm link`/`bun link` are forbidden. Details and checklist in [`AGENTS.md`](./AGENTS.md).
+- **Dependency isolation**: this repository is not a workspace. Each Bolt or Kit declares its `@raiton/*` dependencies by SemVer version published on npmjs. `workspace:*`, `file:`, `link:`, `portal:`, relative paths, Git links and `npm link`/`bun link` are forbidden. Details and checklist in [`AGENTS.md`](./AGENTS.md).
 
