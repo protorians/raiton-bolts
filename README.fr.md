@@ -19,7 +19,7 @@ Raiton Bolts est le foyer de l'écosystème Bolt :
 - **Bolt** — un package Raiton horizontal et réutilisable (`@raiton/ai`, `@raiton/auth`, `@raiton/vault`, …).
 - **Kit** — un assemblage vertical de Bolts pour un domaine (`@raiton/kit-commerce`, …).
 
-Le code conserve `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` et la commande `raiton module` pour rester compatible. Dans la documentation produit, ces unités s'appellent des **Bolts**. Voir la page [Branding et nomenclature](https://protorians.github.io/raiton.docs/docs/6.20/branding/).
+Le code conserve `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` et la commande `raiton module` pour rester compatible. Dans la documentation produit, ces unités s'appellent des **Bolts**. Voir la page [Branding et nomenclature](https://protorians.github.io/raiton.docs/docs/6.x/branding/).
 
 ## Cartographie
 
@@ -97,6 +97,7 @@ Le code conserve `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` et la comm
 - Chaque Bolt et Kit suit le standard **« Raiton Bolt 2026 »** : capacités activables, contrat d'adaptateur, contrats schema-first, REST/GraphQL/MCP, CQRS/events/queues/outbox, CLI, ressources Studio, hooks vault/compliance/IA, docs EN/FR et tests.
 - Chaque spec est rédigée avec le gabarit SpecKit de `raiton-auth` : histoires priorisées et testables indépendamment, exigences fonctionnelles, entités, critères de succès, hypothèses et checklist de qualité.
 - Les Bolts ne réimplémentent jamais MCP, events, queues, contrats, auth ou crypto primitives : ils les consomment.
+- Chaque Bolt expose son plugin, ses contrôleurs, jobs, handlers CQRS/GraphQL, outils MCP et tout autre artefact montable via l'**Artifact Bridge** (`"raiton": { "artifacts": "./source/artifacts.ts" }`). Le consommateur ne monte jamais un Bolt à la main. Détail dans [`AGENTS.md`](./AGENTS.md#artifact-bridge).
 - Les kits métier assemblent les Bolts génériques ; ils ne les forkent pas.
 - Aucun Bolt ni Kit ne démarre sans spec validée, plan, contrats publics et tâches dérivés.
 - **Langues de la documentation** : la documentation publique est bilingue anglais + français, **anglais par défaut**. `README.md` et `docs/*.md` sont en anglais ; `README.fr.md` et `docs/*.fr.md` sont les traductions françaises. Détail dans [`AGENTS.md`](./AGENTS.md#langues-de-la-documentation).

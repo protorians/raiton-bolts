@@ -163,7 +163,7 @@ Règles :
 | `source/persistence/` | Modèle canonique et générateur ORM | Si ORM |
 | `source/graphql/` | Resolvers optionnels | Si GraphQL |
 | `source/plugin.ts` | Plugin Raiton idempotent | Si intégration framework |
-| `source/artifacts.ts` | Artefacts exposés au bridge Raiton | Si plugin |
+| `source/artifacts.ts` | Baril des artefacts exposés à l'Artifact Bridge Raiton | **Prioritaire** dès qu'un plugin ou un artefact montable existe |
 | `source/events.ts` | Événements métier | Si événements |
 | `source/jobs.ts` | Jobs et tâches planifiées | Si queues/scheduler |
 | `source/decorators.ts` | Décorateurs publics (`@Tenant`, `@Can`, …) | Selon l'API |
@@ -194,7 +194,7 @@ Conventions observées dans `raiton-auth` et confirmées par les packages plus r
 - `"engines"` : `{ "bun": ">=1.4.0" }`.
 - `"license": "MIT"`, plus `repository`, `homepage` et `bugs` vers `github.com/protorians/raiton-<package>`.
 - `"bin"` si le package expose un binaire autonome.
-- `"raiton"` avec `cli` et/ou `artifacts` si le package s'intègre au framework (`main.console.ts`, `source/artifacts.ts`).
+- `"raiton"` avec `cli` et/ou `artifacts` si le package s'intègre au framework (`main.console.ts`, `source/artifacts.ts`). Tout Bolt qui expose un plugin ou des artefacts montables déclare `"artifacts": "./source/artifacts.ts"` : c'est le chemin d'intégration privilégié (voir [Artifact Bridge](#artifact-bridge)).
 
 Si le package ajoute une étape de build, `main`, `types`, `exports` et `files` doivent pointer vers les artefacts générés, et le workflow doit lancer le build avant `npm publish`. Le principe reste : **aucun fichier publié ne doit manquer à l'appel**.
 
@@ -209,9 +209,29 @@ Configuration de référence :
 - `paths` uniquement pour les sous-chemins du framework `raiton/*` résolus depuis `./node_modules/raiton`. **Jamais** d'alias `paths` vers `@raiton/*` ou vers `../raiton-*`.
 - `include: ["source", "tests", "main.console.ts"]`, `exclude: ["node_modules", "build", ".raiton"]`.
 
+#### Artifact Bridge
+
+L'**Artifact Bridge** est le chemin d'intégration **privilégié et par défaut** d'un Bolt dans une application Raiton. Un Bolt expose ses artefacts au framework ; il n'exige jamais un montage manuel côté consommateur.
+
+- `package.json` déclare le point d'entrée du bridge :
+
+  ```json
+  "raiton": {
+    "artifacts": "./source/artifacts.ts"
+  }
+  ```
+
+- `source/artifacts.ts` est le baril **unique** des artefacts montables. Selon les capacités du Bolt, il réexporte au minimum le plugin (`export {XPlugin, xHealth} from "./plugin.ts"`) puis, lorsqu'ils existent : contrôleurs REST, jobs et schedulers, processeurs de queue, handlers CQRS, événements, resolvers et contrats GraphQL, serveurs MCP, outils d'agents et ressources Studio.
+- Le consommateur ne monte rien à la main : `source/main.ts` reste neutre (pas de `app.register(new XPlugin())`, pas de contrôleur monté manuellement). Le bridge découvre le plugin et ses artefacts depuis le `package.json` du Bolt.
+- Le bridge est **idempotent** : chaque artefact exporté est découvert une seule fois et ne duplique ni route, ni job, ni table, ni abonnement. Un artefact non montable n'est pas exporté par `source/artifacts.ts`.
+- L'API programmatique (`source/plugin.ts`, sous-chemin `./plugin`) reste disponible pour les intégrations hors bridge, mais les exemples, les tests d'intégration et le README documentent **d'abord** le bridge.
+- `source/artifacts.ts` est publié via le champ `files` (`source`) et n'importe que des modules eux-mêmes publiés.
+- Tests : `exports.test.ts` doit vérifier que `source/artifacts.ts` se résout et expose le plugin ; un test d'intégration doit vérifier le montage par le bridge (route joignable, job enregistré, handler actif) **sans enregistrement manuel**.
+
 #### Implémentation et API publique
 
 - `source/index.ts` réexporte l'API publique dans un ordre stable : types/erreurs/config, kernel, plugin, décorateurs, adaptateurs, services, CQRS, contrôleurs, jobs, CLI, GraphQL.
+- L'intégration framework passe par l'[Artifact Bridge](#artifact-bridge) : `source/artifacts.ts` réexporte le plugin et les artefacts montables, et le consommateur ne les monte pas à la main.
 - Chaque capacité est activable/désactivable indépendamment ; une capacité désactivée ne monte ni route, ni table, ni commande, ni dépendance d'exécution.
 - Les erreurs exposent des codes stables et un catalogue bilingue.
 - Les secrets ne sont jamais journalisés ni inclus dans les fixtures ; les valeurs par défaut permissives sont interdites.
@@ -234,6 +254,8 @@ Configuration de référence :
 - [ ] `specs/` et `.specify/` présents localement mais **absents du suivi Git** et du champ `files`.
 - [ ] Les skills `speckit-*` sont présents et versionnés dans `.agents/skills/`.
 - [ ] `.github/workflows/publish.yml` présent, adapté au nom `@raiton/<name>`, avec `alpha`/`beta`/`main`, dist-tags, provenance et création de tag/release.
+- [ ] `package.json` déclare `"raiton": { "artifacts": "./source/artifacts.ts" }` et le baril réexporte le plugin et les artefacts montables (contrôleurs, jobs, CQRS, GraphQL, MCP, Studio).
+- [ ] Le Bolt est monté par l'Artifact Bridge dans les tests et les exemples, sans enregistrement manuel.
 - [ ] Le package a transité par `beta` avant tout push sur `main`.
 - [ ] `package.json`, `tsconfig.json`, `bun.lock`, `.gitignore` et `source/index.ts` présents.
 - [ ] `tests/` passe avec `bun test tests` ; `bun run typecheck` passe.
@@ -352,6 +374,12 @@ test -f README.md
 test -f README.fr.md
 test -f source/index.ts
 
+# Artifact Bridge — un Bolt qui expose un plugin déclare son point d'entrée
+if test -f source/plugin.ts && ! grep -q '"artifacts"' package.json; then
+  echo "source/plugin.ts présent sans raiton.artifacts : exposer le Bolt via l'Artifact Bridge" >&2
+  exit 1
+fi
+
 # Documentation bilingue — l'anglais occupe README.md, README.en.md est interdit
 if test -f README.en.md; then
   echo "README.en.md est interdit : l'anglais doit être dans README.md" >&2
@@ -381,4 +409,5 @@ Checklist :
 - [ ] `specs/` et `.specify/` ne sont pas suivis par Git.
 - [ ] Les skills `speckit-*` sont versionnés dans `.agents/skills/`.
 - [ ] `.github/workflows/publish.yml` est présent et adapté à `@raiton/<name>`.
+- [ ] Le Bolt est consommé via l'Artifact Bridge (`raiton.artifacts`) et non par un montage manuel.
 - [ ] Le développement a été poussé sur `beta` ; `main` ne reçoit que la version validée.

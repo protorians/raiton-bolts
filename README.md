@@ -19,7 +19,7 @@ Raiton Bolts is the home of the Bolt ecosystem:
 - **Bolt** — a horizontal, reusable Raiton package (`@raiton/ai`, `@raiton/auth`, `@raiton/vault`, …).
 - **Kit** — a vertical assembly of Bolts for one domain (`@raiton/kit-commerce`, …).
 
-The code keeps `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` and the `raiton module` command for compatibility. In product documentation, these units are called **Bolts**. See the [branding and nomenclature](https://protorians.github.io/raiton.docs/en/docs/6.20/branding/) page.
+The code keeps `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` and the `raiton module` command for compatibility. In product documentation, these units are called **Bolts**. See the [branding and nomenclature](https://protorians.github.io/raiton.docs/en/docs/6.x/branding/) page.
 
 ## Map
 
@@ -97,6 +97,7 @@ The code keeps `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` and the `rai
 - Every Bolt and Kit follows the **"Raiton Bolt 2026"** standard: toggleable capabilities, adapter contract, schema-first contracts, REST/GraphQL/MCP, CQRS/events/queues/outbox, CLI, Studio resources, vault/compliance/AI hooks, EN/FR docs and tests.
 - Every spec is written with the SpecKit template from `raiton-auth`: independently testable and prioritised stories, functional requirements, entities, success criteria, assumptions and a quality checklist.
 - Bolts never reimplement MCP, events, queues, contracts, auth or crypto primitives: they consume them.
+- Every Bolt exposes its plugin, controllers, jobs, CQRS/GraphQL handlers, MCP tools and other mountable artefacts through the **Artifact Bridge** (`"raiton": { "artifacts": "./source/artifacts.ts" }`). Consumers never mount a Bolt by hand. Details in [`AGENTS.md`](./AGENTS.md#artifact-bridge).
 - Domain kits assemble the generic Bolts; they do not fork them.
 - No Bolt or Kit starts without a validated spec, plan, public contracts and derived tasks.
 - **Documentation languages**: public documentation is bilingual English + French, **English by default**. `README.md` and `docs/*.md` are English; `README.fr.md` and `docs/*.fr.md` are the French translations. Details in [`AGENTS.md`](./AGENTS.md#langues-de-la-documentation).
