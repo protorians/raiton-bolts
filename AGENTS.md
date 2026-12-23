@@ -222,6 +222,7 @@ L'**Artifact Bridge** est le chemin d'intégration **privilégié et par défaut
   ```
 
 - `source/artifacts.ts` est le baril **unique** des artefacts montables. Selon les capacités du Bolt, il réexporte au minimum le plugin (`export {XPlugin, xHealth} from "./plugin.ts"`) puis, lorsqu'ils existent : contrôleurs REST, jobs et schedulers, processeurs de queue, handlers CQRS, événements, resolvers et contrats GraphQL, serveurs MCP, outils d'agents et ressources Studio.
+- Les artefacts montables (contrôleurs, handlers CQRS, resolvers GraphQL, serveurs MCP, schedulers et processeurs de queue) sont décorés `@Hookable()` : une application peut les observer avec `@HookFor(...)` et `@Before`/`@After`/`@Around`/`@OnError` sans modifier le code du Bolt. Chaque package livre un test `hookable.test.ts` qui vérifie cette invariante.
 - Le consommateur ne monte rien à la main : `source/main.ts` reste neutre (pas de `app.register(new XPlugin())`, pas de contrôleur monté manuellement). Le bridge découvre le plugin et ses artefacts depuis le `package.json` du Bolt.
 - Le bridge est **idempotent** : chaque artefact exporté est découvert une seule fois et ne duplique ni route, ni job, ni table, ni abonnement. Un artefact non montable n'est pas exporté par `source/artifacts.ts`.
 - L'API programmatique (`source/plugin.ts`, sous-chemin `./plugin`) reste disponible pour les intégrations hors bridge, mais les exemples, les tests d'intégration et le README documentent **d'abord** le bridge.

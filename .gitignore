@@ -5,4 +5,5 @@ raiton-*/
 node_modules/
 specs/
 .specify/
+__pycache__/
 .DS_Store
