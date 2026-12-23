@@ -1,7 +1,7 @@
 # Raiton Bolts — ordre de création
 
 **Statut** : v1 — 2026-12-03  
-**Objet** : ordre d'implémentation des 28 Bolts et Kits, de la spec au package livré.  
+**Objet** : ordre d'implémentation des 29 Bolts et Kits, de la spec au package livré.  
 **Hypothèse** : les specs SpecKit existent déjà ; « créer » signifie passer de `spec.md` à `plan.md`, `tasks.md`, contrats, code, tests, docs et surfaces MCP/CLI.
 
 > **Principe** : l'ordre n'est pas seulement la priorité commerciale. Il respecte les dépendances techniques, le chemin critique du premier kit et la règle « aucune brique générique n'est forkée par une verticale ».
@@ -22,7 +22,7 @@ Ces ajustements ne changent pas les priorités P0/P1/P2/P3 ; ils changent l'ordr
 
 ---
 
-## 2. Ordre officiel des 28 Bolts et Kits
+## 2. Ordre officiel des 29 Bolts et Kits
 
 ### Phase 1 — Agent-native
 
@@ -65,6 +65,7 @@ Ces ajustements ne changent pas les priorités P0/P1/P2/P3 ; ils changent l'ordr
 | 14 | [`@raiton/webhooks`](raiton-webhooks/specs/001-webhooks-foundation/spec.md) | P2 | `vault`, `compliance`, events | Endpoints signés, retries, DLQ, replay. Débloque `integrations` et les partenaires. |
 | 15 | [`@raiton/flags`](raiton-flags/specs/001-flags-foundation/spec.md) | P2 | auth, `compliance`, `studio` | Ciblage, rollout, kill switch, A/B. Débloque le déploiement progressif des features IA et l'analytique. |
 | 16 | [`@raiton/integrations`](raiton-integrations/specs/001-integrations-foundation/spec.md) | P2 | `webhooks`, `vault`, auth | Connecteurs, OAuth tokens, rate-limit, syncs. Débloque CRM, booking et les kits. |
+| 16b | [`@raiton/gateway`](raiton-gateway/specs/001-gateway-foundation/spec.md) | P1 | auth, vault, events | Passerelle edge et service→service : routage, identité de service, politiques, résilience, audit. |
 
 **Porte de sortie** : un workflow compense un échec ; une vérification KYC de test est traçable ; un abonnement débloque un entitlement ; une recherche hybride filtre par tenant ; un webhook signé est rejoué sans doublon.
 
@@ -172,10 +173,10 @@ Chaque Bolt ou Kit ne passe à l'étape suivante que si :
 ```text
 ai → agents → vault → compliance → i18n → storage → notify → knowledge → studio
 → workflow → trust → payments → search → webhooks → flags → integrations
-→ analytics → realtime → testing → kit-commerce → kit-fintech → kit-healthcare
+→ gateway → analytics → realtime → testing → kit-commerce → kit-fintech → kit-healthcare
 → kit-logistics → kit-booking → kit-education → kit-crm → kit-helpdesk → kit-cms
 ```
 
 **Si une seule équipe** : suivre cette ligne dans l'ordre.  
 **Si deux équipes** : lane Agent (`ai`, `agents`, `knowledge`, `realtime`) et lane Trust/Product (`vault`, `compliance`, `i18n`, `storage`, `notify`, `workflow`, `trust`, `payments`).  
-**Si trois équipes** : ajouter une lane DX (`studio`, `search`, `webhooks`, `flags`, `integrations`, `analytics`, `testing`) qui sécurise les contrats et les surfaces.
+**Si trois équipes** : ajouter une lane DX (`studio`, `search`, `webhooks`, `flags`, `integrations`, `gateway`, `analytics`, `testing`) qui sécurise les contrats et les surfaces.

@@ -3,7 +3,7 @@
 **English** | [Français](./README.fr.md)
 
 **Target framework**: Raiton `6.23.2-beta.51`  
-**Scope**: 28 Bolt and Kit folders, each with a SpecKit spec, a quality checklist and a programme index.  
+**Scope**: 29 Bolt and Kit folders, each with a SpecKit spec, a quality checklist and a programme index.  
 **Nature**: specifications only; no implementation code lives in this repository.
 
 ## Why this programme
@@ -57,6 +57,7 @@ The code keeps `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` and the `rai
 | [`@raiton/webhooks`](raiton-webhooks/README.md)         | Webhooks                 | P2       | Wave 3 — Adoption & production       | [spec](raiton-webhooks/specs/001-webhooks-foundation/spec.md)         |
 | [`@raiton/flags`](raiton-flags/README.md)               | Feature flags            | P2       | Wave 3 — Adoption & production       | [spec](raiton-flags/specs/001-flags-foundation/spec.md)               |
 | [`@raiton/integrations`](raiton-integrations/README.md) | Integrations             | P2       | Wave 3 — Adoption & production       | [spec](raiton-integrations/specs/001-integrations-foundation/spec.md) |
+| [`@raiton/gateway`](raiton-gateway/README.md)           | Service gateway          | P1       | Wave 3 — Adoption & production       | [spec](raiton-gateway/specs/001-gateway-foundation/spec.md)           |
 | [`@raiton/i18n`](raiton-i18n/README.md)                 | Internationalization     | P3       | Wave 4 — Ecosystem & verticalization | [spec](raiton-i18n/specs/001-i18n-foundation/spec.md)                 |
 | [`@raiton/analytics`](raiton-analytics/README.md)       | Analytics                | P3       | Wave 4 — Ecosystem & verticalization | [spec](raiton-analytics/specs/001-analytics-foundation/spec.md)       |
 | [`@raiton/testing`](raiton-testing/README.md)           | Testing kit              | P3       | Wave 4 — Ecosystem & verticalization | [spec](raiton-testing/specs/001-testing-foundation/spec.md)           |
@@ -86,11 +87,11 @@ The code keeps `defineModule`, `@Module`, `*.module.ts`, `MODULE_*` and the `rai
 | ------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1 — Agent-native                | Prove the differentiating positioning      | `@raiton/ai`, `@raiton/agents`                                                                                                                                                                    |
 | 2 — Trust                       | Unlock regulated markets                   | `@raiton/vault`, `@raiton/compliance`, then `@raiton/trust`                                                                                                                                       |
-| 3 — Adoption & production       | Cover universal needs and DX               | `@raiton/knowledge`, `@raiton/notify`, `@raiton/storage`, `@raiton/studio`, `@raiton/payments`, `@raiton/workflow`, `@raiton/search`, `@raiton/webhooks`, `@raiton/flags`, `@raiton/integrations` |
+| 3 — Adoption & production       | Cover universal needs and DX               | `@raiton/knowledge`, `@raiton/notify`, `@raiton/storage`, `@raiton/studio`, `@raiton/payments`, `@raiton/workflow`, `@raiton/search`, `@raiton/webhooks`, `@raiton/flags`, `@raiton/integrations`, `@raiton/gateway` |
 | 4 — Ecosystem & verticalization | Finish the platform and ship one pilot kit | `@raiton/i18n`, `@raiton/analytics`, `@raiton/testing`, `@raiton/realtime`, `@raiton/kit-*`                                                                                                       |
 
 
-> **Detailed creation order**: dependencies, critical paths, parallel tracks and exit gates in [`ROADMAP.md`](./ROADMAP.md). Summary: `ai → agents → vault → compliance → i18n → storage → notify → knowledge → studio → workflow → trust → payments → search → webhooks → flags → integrations → analytics → realtime → testing → kit-commerce → kit-fintech → kit-healthcare → kit-logistics → kit-booking → kit-education → kit-crm → kit-helpdesk → kit-cms`.
+> **Detailed creation order**: dependencies, critical paths, parallel tracks and exit gates in [`ROADMAP.md`](./ROADMAP.md). Summary: `ai → agents → vault → compliance → i18n → storage → notify → knowledge → studio → workflow → trust → payments → search → webhooks → flags → integrations → gateway → analytics → realtime → testing → kit-commerce → kit-fintech → kit-healthcare → kit-logistics → kit-booking → kit-education → kit-crm → kit-helpdesk → kit-cms`.
 
 ## Conventions
 
